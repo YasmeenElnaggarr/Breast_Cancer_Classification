@@ -1,8 +1,12 @@
 import streamlit as st
 import pickle
 import numpy as np
+from pathlib import Path
 
-model = pickle.load(open('breast_cancer_model.pkl', 'rb'))
+model_path = Path(__file__).parent / "breast_cancer_model.pkl"
+
+with open(model_path, "rb") as file:
+    model = pickle.load(file)
 
 st.title("Breast Cancer Classification")
 
@@ -13,7 +17,6 @@ area_mean = st.number_input("Area Mean")
 smoothness_mean = st.number_input("Smoothness Mean")
 
 features = np.array([[
-
     radius_mean,
     texture_mean,
     perimeter_mean,
@@ -24,7 +27,6 @@ features = np.array([[
     0, 0, 0, 0, 0,
     0, 0, 0, 0, 0,
     0
-
 ]])
 
 if st.button("Predict"):
